@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0lrbu1o0ix75"]
+
+[ext_resource type="Script" uid="uid://k6u3pg271bpv" path="res://ui/module_button.gd" id="1"]
+[ext_resource type="Shader" uid="uid://d1lir0473vivw" path="res://ui/module_button.gdshader" id="2_b5qpp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndcox"]
+shader = ExtResource("2_b5qpp")
+shader_parameter/fade_strength = 1.0
+shader_parameter/radius = 1.0
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+
+[node name="ModuleButton" type="BoxContainer"]
+script = ExtResource("1")
+
+[node name="BoxContainer" type="PanelContainer" parent="."]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="Banner" type="TextureRect" parent="BoxContainer"]
+visible = false
+material = SubResource("ShaderMaterial_ndcox")
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBox" type="VBoxContainer" parent="BoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BoxContainer/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Module Name"
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="BoxContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="LaunchButton" type="Button" parent="BoxContainer/VBox/ButtonsContainer"]
+layout_mode = 2
+tooltip_text = "Play"
+text = "▶️"
+
+[node name="RefreshButton" type="Button" parent="BoxContainer/VBox/ButtonsContainer"]
+visible = false
+layout_mode = 2
+tooltip_text = "Refresh"
+text = "↻"
+
+[node name="DeleteButton" type="Button" parent="BoxContainer/VBox/ButtonsContainer"]
+layout_mode = 2
+tooltip_text = "Delete"
+text = "🗑️"

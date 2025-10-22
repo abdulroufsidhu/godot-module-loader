@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://u3vd1smkk6cy"]
+
+[ext_resource type="Script" uid="uid://byqj7qol1ddlm" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://b12v4sn17l0te" path="res://downloader.gd" id="2_0xm2m"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_ig7tw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="UrlInput" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+placeholder_text = "Enter ZIP URL"
+
+[node name="DownloadButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Download Module"
+
+[node name="ModulesContainer" type="HFlowContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Downloader" type="Node" parent="."]
+script = ExtResource("2_0xm2m")
+metadata/_custom_type_script = "uid://b12v4sn17l0te"
+
+[connection signal="download_completed" from="Downloader" to="." method="load_modules"]
